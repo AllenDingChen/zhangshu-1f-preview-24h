@@ -189,6 +189,11 @@
             <button type="button" data-quick-scheme="none" aria-pressed="false" class="top-scheme-btn shrink-0 px-2.5 py-1 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:bg-[var(--secondary)] cursor-pointer">无屏风现状</button>
           </div>
 
+          <div class="pointer-events-auto flex items-center gap-1 p-1 rounded-lg bg-[var(--card)] border border-[var(--border)] shadow-md shrink-0" style="background-color: color-mix(in srgb, var(--card) 94%, transparent);">
+            <button id="quick-pos-d" type="button" aria-pressed="true" class="px-2 py-1 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer whitespace-nowrap">备选·轴D靠左1.6m</button>
+            <button id="quick-pos-c" type="button" aria-pressed="false" class="px-2 py-1 rounded text-xs font-medium text-[var(--muted-foreground)] hover:bg-[var(--secondary)] cursor-pointer whitespace-nowrap">原位·轴C靠右</button>
+          </div>
+
           <div class="pointer-events-auto hidden md:flex items-center gap-1 p-1 rounded-lg bg-[var(--card)] border border-[var(--border)] shadow-md shrink-0" style="background-color: color-mix(in srgb, var(--card) 94%, transparent);">
             <button id="quick-door-toggle" type="button" aria-pressed="true" class="px-2 py-1 rounded text-xs font-medium bg-[var(--secondary)] text-[var(--foreground)] cursor-pointer">正门: 敞开</button>
             <button id="quick-beam-36" type="button" aria-pressed="true" class="px-2 py-1 rounded text-xs font-medium cursor-pointer">现状 3.6m 明梁</button>
@@ -218,7 +223,7 @@
           <span class="text-[var(--border)] hidden sm:inline">|</span>
           <div class="hidden sm:block">
             <span class="text-[var(--muted-foreground)]">屏风</span>
-            <strong id="hud-dim" class="ml-1 font-mono tabular-nums">1.80×2.40m</strong>
+            <strong id="hud-dim" class="ml-1 font-mono tabular-nums">1.60×2.40m</strong>
           </div>
           <span class="text-[var(--border)] hidden md:inline">|</span>
           <div class="hidden md:block">
@@ -523,7 +528,8 @@
    * ========================================================================== */
   const state = {
     scheme: 'credenza',
-    screenW: 1.80,
+    screenPos: 'posD',
+    screenW: 1.60,
     screenH: 2.40, // User-requested 1.60m x 2.40m showcase size for ref4
     eyeH: 1.70,
     ceilMode: 'site36', // 'site36' (3.60m front + 230mm beam + 3.22m rear flat) | 'flat335' (3.35m full flat ceiling)
@@ -540,6 +546,15 @@
   };
 
   const BACK_DOOR = { x0: 3.66, x1: 4.62, cx: 4.14, h: 2.25 }; // Calibrated to real video!
+  function getScreenGeom() {
+    const W = state.screenW;
+    if (state.screenPos === 'posD') {
+      const xLeft = 3.40, xRight = xLeft + W;
+      return { xLeft, xRight, xMid: (xLeft + xRight) * 0.5, zBack: 3.62, zScreen: 3.80, clearW: Math.max(0, 6.20 - xRight), clearSide: 'right' };
+    }
+    const xRight = 6.20, xLeft = xRight - W;
+    return { xLeft, xRight, xMid: (xLeft + xRight) * 0.5, zBack: 5.42, zScreen: 5.60, clearW: Math.max(0, xLeft - 3.30), clearSide: 'left' };
+  }
 
   const SCHEME_INFO = {
     credenza: {
@@ -1758,10 +1773,10 @@
     const W = state.screenW;
     const rearH = getRearCeilH();
     const H = Math.min(state.screenH, rearH);
-    const xRight = 6.20, xLeft = xRight - W, xMid = (xLeft + xRight) * 0.5, zBack = 5.42;
+    const { xLeft, xRight, xMid, zBack } = getScreenGeom();
 
     if (state.showHuman) {
-      const hx = Math.max(3.52, xLeft - 0.45), hz = 6.08;
+      const hx = state.screenPos === 'posD' ? Math.min(5.95, xRight + 0.45) : Math.max(3.52, xLeft - 0.45), hz = zBack + 0.66;
       mb.addCylinder(hx - 0.08, 0.42, hz, 0.055, 0.045, 0.84, 10, 'humanGhost');
       mb.addCylinder(hx + 0.08, 0.42, hz, 0.055, 0.045, 0.84, 10, 'humanGhost');
       mb.addCylinder(hx, 1.15, hz, 0.17, 0.13, 0.62, 12, 'humanGhost');
@@ -1973,7 +1988,7 @@
    * 7. CALIBRATED SIGHTLINE RAY-CASTING (USING REAL BUILT SHIFTED-LEFT BACK DOOR!)
    * ========================================================================== */
   function testRayAgainstScreen(sx, sy, sz, tx, ty, tz) {
-    const xRight = 6.20, xLeft = xRight - state.screenW, zScreen = 5.60;
+    const { xLeft, xRight, zScreen } = getScreenGeom();
     const H = Math.min(state.screenH, getRearCeilH());
     const dz = tz - sz;
     if (Math.abs(dz) < 0.001) return { blocked: false, hit: { x: tx, y: ty, z: tz }, reason: 'parallel' };
@@ -2168,9 +2183,9 @@
       gl.uniform1f(loc.uNight, isNight ? 1.0 : 0.0);
       gl.uniform1f(loc.uCeilH, H);
       gl.uniform1f(loc.uDoorOpen, state.frontDoorOpen ? 1.0 : 0.0);
-      const xRight = 6.20;
-      gl.uniform3f(loc.uSpot1, xRight - state.screenW * 0.28, H - 0.14, 5.88);
-      gl.uniform3f(loc.uSpot2, xRight - state.screenW * 0.72, H - 0.14, 5.88);
+      const sg = getScreenGeom();
+      gl.uniform3f(loc.uSpot1, sg.xLeft + state.screenW * 0.28, H - 0.14, sg.zBack + 0.46);
+      gl.uniform3f(loc.uSpot2, sg.xLeft + state.screenW * 0.72, H - 0.14, sg.zBack + 0.46);
       gl.uniform3f(loc.uDiningLight, 4.95, 2.22, 1.95);
       gl.uniform3f(loc.uLampLight, 2.62, 1.48, 8.85);
       gl.uniform3f(loc.uLivingChandelier, 1.68, H - 0.92, 7.65);
@@ -2224,7 +2239,7 @@
     const cssW = w / dpr, cssH = h / dpr;
 
     const sight = computeSightlines();
-    const xRight = 6.20, xLeft = xRight - state.screenW;
+    const { xLeft, xRight, zBack, clearW, clearSide } = getScreenGeom();
     const frontH = getFrontSlabH(), rearH = getRearCeilH();
     const H = Math.min(state.screenH, rearH);
 
@@ -2274,8 +2289,8 @@
           drawDimLine([6.14, 0.02, 6.20], [6.14, frontH, 6.20], `板底 ${frontH.toFixed(2)}m`, '#f472b6');
         }
       }
-      const leftClear = Math.max(0, xLeft - 3.30);
-      drawDimLine([3.30, 0.08, 5.64], [xLeft, 0.08, 5.64], `左通道 ${leftClear.toFixed(2)}m`, '#fbbf24');
+      if (clearSide === 'right') drawDimLine([xRight, 0.08, zBack + 0.22], [6.20, 0.08, zBack + 0.22], `右通道 ${clearW.toFixed(2)}m`, '#fbbf24');
+      else drawDimLine([3.30, 0.08, zBack + 0.22], [xLeft, 0.08, zBack + 0.22], `左通道 ${clearW.toFixed(2)}m`, '#fbbf24');
 
       const tags = [
         { pos: [4.98, 1.55, 1.98], text: '圆桌餐厅' },
@@ -2413,16 +2428,16 @@
       mapCtx.stroke();
     }
 
-    const xRight = 6.20, xLeft = xRight - state.screenW;
+    const { xLeft, zBack: zMap } = getScreenGeom();
     if (state.scheme !== 'none') {
       const depth = Math.max(0.28, SCHEME_INFO[state.scheme].depth);
       mapCtx.fillStyle = '#d97706';
-      mapCtx.fillRect(mx(xLeft), mz(5.42), state.screenW * scale, depth * scale);
+      mapCtx.fillRect(mx(xLeft), mz(zMap), state.screenW * scale, depth * scale);
       mapCtx.strokeStyle = '#ffffff'; mapCtx.lineWidth = 1;
-      mapCtx.strokeRect(mx(xLeft), mz(5.42), state.screenW * scale, depth * scale);
+      mapCtx.strokeRect(mx(xLeft), mz(zMap), state.screenW * scale, depth * scale);
     } else {
       mapCtx.strokeStyle = '#ef4444'; mapCtx.setLineDash([3, 2]); mapCtx.lineWidth = 1.4;
-      mapCtx.strokeRect(mx(xLeft), mz(5.42), state.screenW * scale, 0.38 * scale); mapCtx.setLineDash([]);
+      mapCtx.strokeRect(mx(xLeft), mz(zMap), state.screenW * scale, 0.38 * scale); mapCtx.setLineDash([]);
     }
 
     Object.entries(STATIONS).forEach(([id, st]) => {
@@ -2492,7 +2507,7 @@
     const H = Math.min(state.screenH, rearH);
     const rearGap = Math.max(0, rearH - H);
     const frontGap = Math.max(0, frontH - H);
-    const leftClear = Math.max(0, 6.20 - state.screenW - 3.30);
+    const leftClear = getScreenGeom().clearW;
     const heightPct = Math.round((H / 3.46) * 100);
     const sight = computeSightlines();
 
@@ -2630,6 +2645,24 @@
 
   const setDoorOpen = isOpen => { state.frontDoorOpen = isOpen; rebuildHouseMeshIfNeeded(); syncUI(); };
   document.getElementById('quick-door-toggle').addEventListener('click', () => setDoorOpen(!state.frontDoorOpen));
+  const setScreenPos = pos => {
+    state.screenPos = pos;
+    state.screenW = pos === 'posD' ? 1.60 : 1.80;
+    const sw = document.getElementById('slider-w');
+    if (sw) sw.value = state.screenW.toFixed(2);
+    const bD = document.getElementById('quick-pos-d'), bC = document.getElementById('quick-pos-c');
+    if (bD && bC) {
+      const isD = pos === 'posD';
+      bD.setAttribute('aria-pressed', String(isD));
+      bC.setAttribute('aria-pressed', String(!isD));
+      bD.className = `px-2 py-1 rounded text-xs cursor-pointer whitespace-nowrap ${isD ? 'font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]' : 'font-medium text-[var(--muted-foreground)] hover:bg-[var(--secondary)]'}`;
+      bC.className = `px-2 py-1 rounded text-xs cursor-pointer whitespace-nowrap ${!isD ? 'font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]' : 'font-medium text-[var(--muted-foreground)] hover:bg-[var(--secondary)]'}`;
+    }
+    rebuildScreenMesh();
+    syncUI();
+  };
+  document.getElementById('quick-pos-d').addEventListener('click', () => setScreenPos('posD'));
+  document.getElementById('quick-pos-c').addEventListener('click', () => setScreenPos('posC'));
   document.getElementById('chk-door-open').addEventListener('change', e => setDoorOpen(e.target.checked));
 
   const setCutaway = mode => {
