@@ -467,20 +467,20 @@
   <nav class="topbar" aria-label="预览模式切换">
     <div class="tabs" role="tablist">
       <button type="button" role="tab" id="tab-3d" aria-selected="true" aria-controls="panel-3d" class="tab-btn">3D 实景漫游</button>
-      <button type="button" role="tab" id="tab-gallery" aria-selected="false" aria-controls="panel-gallery" class="tab-btn">实景效果图 (7张)</button>
+      <button type="button" role="tab" id="tab-gallery" aria-selected="false" aria-controls="panel-gallery" class="tab-btn">实景效果图 (8张)</button>
     </div>
     <div class="meta-right">
       <span class="ttl-pill" id="ttl-pill" title="24 小时后自动下线清理">
         <span class="ttl-dot" aria-hidden="true"></span>
         <span id="ttl-text">24h 临时预览</span>
       </span>
-      <a class="ext-link" href="./3d.html?v=4" target="_blank" rel="noopener">全屏 3D ↗</a>
+      <a class="ext-link" href="./3d.html?v=5" target="_blank" rel="noopener">全屏 3D ↗</a>
     </div>
   </nav>
 
   <!-- Panel 1: Interactive 3D Walkthrough -->
   <section id="panel-3d" class="panel-3d" role="tabpanel" aria-labelledby="tab-3d">
-    <iframe id="viewer-frame" src="./3d.html?v=4" title="一楼实景精校准 3D 漫游模型" allow="fullscreen"></iframe>
+    <iframe id="viewer-frame" src="./3d.html?v=5" title="一楼实景精校准 3D 漫游模型" allow="fullscreen"></iframe>
   </section>
 
   <!-- Panel 2: Site-Calibrated Renovation Gallery -->
@@ -532,7 +532,7 @@
       <div>
         <h2 class="section-title">
           <span>全套实景效果图与改造前原景</span>
-          <span class="section-sub">共 7 张 · 点击图片可放大与左右切换</span>
+          <span class="section-sub">共 8 张 · 点击图片可放大与左右切换</span>
         </h2>
         <div class="grid" id="gallery-grid"></div>
       </div>
@@ -609,6 +609,14 @@
   <script>
   (() => {
     const ITEMS = [
+      {
+        src: './images/07-ref4-160x240.jpg',
+        short: '图4 · 1.60×2.40m 实景',
+        badge: '最新 1.6×2.4m',
+        badgePrimary: true,
+        title: '图 4 实景效果（1.60m × 2.40m）· 复古花鸟半透 + 黑框双层置物架',
+        desc: '按您指定尺寸 宽 1.60m × 高 2.40m 紧贴右侧卧室墙落位，距 3.22m 后段平顶留白 0.82m，左侧留出 1.30m 宽敞通道。'
+      },
       {
         src: './images/01-option-a-230.jpg',
         short: '方案 A · 2.30m 首选',
