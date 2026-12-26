@@ -134,7 +134,8 @@
 
       <!-- Minimal Floating Pill shown ONLY in Clean Immersive Mode -->
       <div id="clean-exit-bar" class="hidden absolute top-2.5 right-2.5 z-30 flex items-center gap-1.5 p-1 rounded-full bg-[var(--card)] border border-[var(--border)] shadow-lg" style="background-color: color-mix(in srgb, var(--card) 86%, transparent);">
-        <button type="button" data-quick-scheme="ref4" aria-pressed="true" class="top-scheme-btn px-2 py-1 rounded-full text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">图4</button>
+        <button type="button" data-quick-scheme="credenza" aria-pressed="true" class="top-scheme-btn px-2 py-1 rounded-full text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">斗柜</button>
+        <button type="button" data-quick-scheme="ref4" aria-pressed="false" class="top-scheme-btn px-2 py-1 rounded-full text-xs font-medium text-[var(--muted-foreground)] hover:bg-[var(--secondary)] cursor-pointer">图4</button>
         <button type="button" data-quick-scheme="ref4b" aria-pressed="false" class="top-scheme-btn px-2 py-1 rounded-full text-xs font-medium text-[var(--muted-foreground)] hover:bg-[var(--secondary)] cursor-pointer">莲藕</button>
         <button type="button" data-quick-scheme="ref4c" aria-pressed="false" class="top-scheme-btn px-2 py-1 rounded-full text-xs font-medium text-[var(--muted-foreground)] hover:bg-[var(--secondary)] cursor-pointer">小满</button>
         <button type="button" data-quick-scheme="ref6" aria-pressed="false" class="top-scheme-btn px-2 py-1 rounded-full text-xs font-medium text-[var(--muted-foreground)] hover:bg-[var(--secondary)] cursor-pointer">图6</button>
@@ -175,7 +176,8 @@
         <div class="flex items-center justify-between gap-2">
           <div id="top-scheme-bar" role="group" aria-label="屏风设计快捷切换" class="pointer-events-auto flex items-center gap-0.5 p-1 rounded-lg bg-[var(--card)] border border-[var(--border)] overflow-x-auto no-scrollbar max-w-full shadow-md" style="background-color: color-mix(in srgb, var(--card) 94%, transparent);">
             <span class="px-2 text-xs text-[var(--muted-foreground)] shrink-0 hidden sm:inline">屏风:</span>
-            <button type="button" data-quick-scheme="ref4" aria-pressed="true" class="top-scheme-btn shrink-0 px-2.5 py-1 rounded-md text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">图4 · 花鸟置物</button>
+            <button type="button" data-quick-scheme="credenza" aria-pressed="true" class="top-scheme-btn shrink-0 px-2.5 py-1 rounded-md text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">斗柜 · 双面挂画</button>
+            <button type="button" data-quick-scheme="ref4" aria-pressed="false" class="top-scheme-btn shrink-0 px-2.5 py-1 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:bg-[var(--secondary)] cursor-pointer">图4 · 花鸟置物</button>
             <button type="button" data-quick-scheme="ref4b" aria-pressed="false" class="top-scheme-btn shrink-0 px-2.5 py-1 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:bg-[var(--secondary)] cursor-pointer">图4 · 莲藕</button>
             <button type="button" data-quick-scheme="ref4c" aria-pressed="false" class="top-scheme-btn shrink-0 px-2.5 py-1 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:bg-[var(--secondary)] cursor-pointer">图4 · 小满</button>
             <button type="button" data-quick-scheme="ref6" aria-pressed="false" class="top-scheme-btn shrink-0 px-2.5 py-1 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:bg-[var(--secondary)] cursor-pointer">图6 · 玉兰花鸟</button>
@@ -216,7 +218,7 @@
           <span class="text-[var(--border)] hidden sm:inline">|</span>
           <div class="hidden sm:block">
             <span class="text-[var(--muted-foreground)]">屏风</span>
-            <strong id="hud-dim" class="ml-1 font-mono tabular-nums">1.60×2.40m</strong>
+            <strong id="hud-dim" class="ml-1 font-mono tabular-nums">1.80×2.40m</strong>
           </div>
           <span class="text-[var(--border)] hidden md:inline">|</span>
           <div class="hidden md:block">
@@ -285,7 +287,17 @@
             <span class="text-xs text-[var(--muted-foreground)]">右侧零缝贴墙</span>
           </div>
           <div role="radiogroup" aria-label="屏风设计方案" id="scheme-list" class="space-y-1.5">
-            <button type="button" role="radio" data-scheme="ref4" aria-checked="true" class="scheme-card w-full text-left p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]/60 cursor-pointer flex items-start gap-2.5">
+            <button type="button" role="radio" data-scheme="credenza" aria-checked="true" class="scheme-card w-full text-left p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]/60 cursor-pointer flex items-start gap-2.5">
+              <span class="scheme-dot mt-0.5 w-3.5 h-3.5 rounded-full border-2 border-[var(--muted-foreground)] shrink-0"></span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold truncate">斗柜 + 悬吊双面挂画（正小满 / 背莲藕）</span>
+                  <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">双面异画</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">基准宽 1.80m 胡桃木斗柜 + 3 根细钢丝悬吊双面画，去后门视角可看背面《莲藕》</p>
+              </div>
+            </button>
+            <button type="button" role="radio" data-scheme="ref4" aria-checked="false" class="scheme-card w-full text-left p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]/60 cursor-pointer flex items-start gap-2.5">
               <span class="scheme-dot mt-0.5 w-3.5 h-3.5 rounded-full border-2 border-[var(--muted-foreground)] shrink-0"></span>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between gap-2">
@@ -510,8 +522,8 @@
    *    - Exterior Finish: Light warm-gray speckled real-stone paint facade + Jiangxi terracotta-red front yard + angled afternoon sun shafts!
    * ========================================================================== */
   const state = {
-    scheme: 'ref4',
-    screenW: 1.60,
+    scheme: 'credenza',
+    screenW: 1.80,
     screenH: 2.40, // User-requested 1.60m x 2.40m showcase size for ref4
     eyeH: 1.70,
     ceilMode: 'site36', // 'site36' (3.60m front + 230mm beam + 3.22m rear flat) | 'flat335' (3.35m full flat ceiling)
@@ -530,6 +542,14 @@
   const BACK_DOOR = { x0: 3.66, x1: 4.62, cx: 4.14, h: 2.25 }; // Calibrated to real video!
 
   const SCHEME_INFO = {
+    credenza: {
+      title: '斗柜 + 悬吊双面挂画（正面《小满》 · 背面《莲藕》）',
+      depth: 0.40,
+      notes: [
+        '基准宽 1.80m × 总高 2.40m：下方胡桃木高腿斗柜（开放格+双抽屉+三门），上方 3 根极细钢丝自 3.22m 顶面悬吊双面宣纸挂画。',
+        '正面（正门入户）欣赏《小满》清茶枇杷，点击顶部「后门」或绕到餐厅回望即可看到背面《莲藕》！'
+      ]
+    },
     ref4: {
       title: '图 4 原画 · 复古花鸟半透画屏 + 黑框双层置物架',
       depth: 0.36,
@@ -1879,6 +1899,61 @@
       mb.addBox(xLeft + 0.02, 0.18, zMid, 0.06, 0.36, 0.32, 'matteBlack');
       mb.addBox(xRight - 0.02, 0.18, zMid, 0.06, 0.36, 0.32, 'matteBlack');
       mb.addBox(xMid, (H + 0.08) * 0.5, zMid, W - ft * 2, H - 0.08 - ft * 2, 0.022, 'ref5Art', 1.0, 0, true);
+    } else if (state.scheme === 'credenza') {
+      // 1.80m Walnut Credenza (斗柜) + 3-Cable Suspended Double-Sided Scroll (Front: 《小满》, Back: 《莲藕》)
+      const cabH = Math.min(0.96, H * 0.42), legH = 0.16, bodyH = cabH - legH;
+      const cabD = 0.40, zCab = zBack + cabD * 0.5;
+      // 4 Tapered Walnut Legs
+      [xLeft + 0.08, xRight - 0.08].forEach(lx => {
+        [zBack + 0.06, zBack + cabD - 0.06].forEach(lz => {
+          mb.addCylinder(lx, legH * 0.5, lz, 0.024, 0.016, legH, 10, 'walnut');
+        });
+      });
+      // Main Walnut Credenza Body + Clean Finished Walnut Back
+      mb.addBox(xMid, legH + bodyH * 0.5, zCab, W, bodyH, cabD, 'walnut', 0.9);
+      // Upper left open cubby recess + upper right 2 drawers with brass knobs
+      const upperH = bodyH * 0.34, lowerH = bodyH * 0.66;
+      const splitX = xLeft + W * 0.62;
+      mb.addBox(xLeft + (W * 0.62) * 0.5, legH + lowerH + upperH * 0.5, zBack + cabD - 0.02, W * 0.58, upperH - 0.05, 0.05, 'matteBlack');
+      // Horizontal divider & 2 right drawers + brass knobs
+      mb.addBox(xMid, legH + lowerH, zBack + cabD + 0.002, W - 0.04, 0.016, 0.006, 'matteBlack');
+      const drwW = W * 0.38 - 0.04, drwX = splitX + drwW * 0.5 + 0.01;
+      mb.addBox(drwX, legH + lowerH + upperH * 0.5, zBack + cabD + 0.002, drwW, 0.008, 0.006, 'matteBlack');
+      mb.addCylinder(drwX, legH + lowerH + upperH * 0.27, zBack + cabD + 0.012, 0.012, 0.012, 0.018, 10, 'brass');
+      mb.addCylinder(drwX, legH + lowerH + upperH * 0.73, zBack + cabD + 0.012, 0.012, 0.012, 0.018, 10, 'brass');
+      // 3 Lower Doors with warm decorative art-inlay panels + brass knobs
+      const doorW = (W - 0.08) / 3;
+      for (let i = 0; i < 3; i++) {
+        const dx = xLeft + 0.04 + doorW * (i + 0.5);
+        const insetMat = i === 1 ? 'oak' : (i === 0 ? 'beige' : 'taupeWood');
+        mb.addBox(dx, legH + lowerH * 0.5, zBack + cabD + 0.003, doorW - 0.06, lowerH - 0.09, 0.006, insetMat, 0.8);
+        mb.addCylinder(dx + (i === 2 ? -doorW * 0.36 : doorW * 0.36), legH + lowerH * 0.5, zBack + cabD + 0.014, 0.011, 0.011, 0.018, 10, 'brass');
+      }
+      // Top styling: Cream ceramic vase with green sprigs + flat book
+      mb.addCylinder(xLeft + W * 0.28, cabH + 0.085, zCab + 0.05, 0.042, 0.072, 0.17, 14, 'beige');
+      mb.addCylinder(xLeft + W * 0.28, cabH + 0.25, zCab + 0.05, 0.14, 0.03, 0.22, 10, 'foliage');
+      mb.addBox(xRight - W * 0.24, cabH + 0.016, zCab + 0.06, 0.26, 0.028, 0.19, 'beige');
+
+      // Suspended Double-Sided Hanging Scroll (Front +Z = 《小满》 ref4cArt, Back -Z = 《莲藕》 ref4bArt!)
+      const artW = Math.max(0.85, W * 0.84);
+      const artY0 = cabH + 0.03, artY1 = Math.max(artY0 + 0.50, H);
+      const artX0 = xMid - artW * 0.5, artX1 = xMid + artW * 0.5;
+      const zScroll = zBack + 0.08;
+      // Top & bottom slim walnut scroll bars
+      mb.addBox(xMid, artY1 + 0.018, zScroll, artW + 0.04, 0.034, 0.036, 'walnut', 0.8);
+      mb.addBox(xMid, artY0 - 0.012, zScroll, artW + 0.02, 0.022, 0.028, 'walnut', 0.8);
+      // Front face (+Z, facing Front Door) = 《小满》
+      mb.addQuad('ref4cArt', [artX0, artY0, zScroll + 0.008], [artX1, artY0, zScroll + 0.008], [artX1, artY1, zScroll + 0.008], [artX0, artY1, zScroll + 0.008], 0, 0, 1, 0, 0, 1, 1);
+      // Back face (-Z, facing Dining Room) = 《莲藕》
+      mb.addQuad('ref4bArt', [artX1, artY0, zScroll - 0.008], [artX0, artY0, zScroll - 0.008], [artX0, artY1, zScroll - 0.008], [artX1, artY1, zScroll - 0.008], 0, 0, -1, 0, 0, 1, 1);
+      // 3 Ultra-thin steel suspension cables to 3.22m ceiling!
+      const ceilTop = getRearCeilH();
+      if (getEffectiveCutaway() !== 'half' && ceilTop > artY1 + 0.05) {
+        const wireH = ceilTop - (artY1 + 0.03);
+        [artX0 + 0.14, xMid, artX1 - 0.14].forEach(wx => {
+          mb.addCylinder(wx, artY1 + 0.03 + wireH * 0.5, zScroll, 0.004, 0.004, wireH, 6, 'gunmetal');
+        });
+      }
     } else if (state.scheme === 'ref3') {
       // Exact Reference Option 3: Dark wood standing frame + REAL "見喜" calligraphy & plum-blossom bird artwork!
       const ft = 0.055, zMid = zBack + 0.06;
